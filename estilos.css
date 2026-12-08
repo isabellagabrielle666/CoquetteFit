@@ -1,0 +1,222 @@
+/* ==================== 1. PALETA Y AJUSTES GLOBALES ==================== */
+:root { /* Variables reutilizables para mantener toda la web consistente. */
+  --blush: #FCE8F0; /* Rosa suave para fondos. */
+  --cream: #FFF9F5; /* Fondo cálido principal. */
+  --pink: #F28BB5; /* Rosa medio para detalles. */
+  --berry: #D94F8A; /* Rosa intenso para botones y acentos. */
+  --ink: #452638; /* Color oscuro para textos. */
+  --lilac: #DCC9F2; /* Lila pastel para contrastes. */
+  --white: #ffffff; /* Blanco para tarjetas y paneles. */
+  --shadow: 0 18px 45px rgba(69,38,56,.10); /* Sombra suave compartida. */
+}
+* { box-sizing: border-box; } /* Incluye padding y bordes en el tamaño de cada elemento. */
+html { scroll-behavior: smooth; scroll-padding-top: 100px; } /* Suaviza el desplazamiento entre secciones. */
+body { margin: 0; font-family: 'DM Sans', sans-serif; color: var(--ink); background: var(--cream); } /* Estilo base del documento. */
+button, input, textarea { font: inherit; } /* Evita diferencias de fuentes en formularios. */
+button { cursor: pointer; } /* Muestra la mano sobre elementos clicables. */
+a { color: inherit; text-decoration: none; } /* Quita subrayados de enlaces por defecto. */
+img { display: block; width: 100%; } /* Evita huecos inferiores en imágenes y las hace fluidas. */
+[hidden] { display: none !important; } /* Respeta el atributo HTML hidden incluso con estilos personalizados. */
+.container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; } /* Centra contenido con márgenes móviles. */
+:focus-visible { outline: 3px solid var(--berry); outline-offset: 4px; } /* Mejora accesibilidad por teclado. */
+
+/* ==================== 2. CABECERA Y MENÚ ==================== */
+.announcement { background: var(--ink); color: white; text-align: center; padding: 10px 15px; font-size: 12px; letter-spacing: 1.2px; } /* Aviso superior. */
+.site-header { position: sticky; top: 0; background: rgba(255,249,245,.97); z-index: 40; border-bottom: 1px solid #f2dce6; backdrop-filter: blur(12px); } /* Menú visible al hacer scroll. */
+.nav-shell { min-height: 77px; display: flex; align-items: center; gap: 30px; justify-content: space-between; } /* Posiciona logo, enlaces y carrito. */
+.brand { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; letter-spacing: -1.5px; white-space: nowrap; } /* Logo tipográfico. */
+.brand > span:first-child { color: var(--berry); } /* Resalta la palabra fit. */
+.brand-flower { color: var(--pink); font-family: sans-serif; margin-left: 4px; font-size: 20px; } /* Flor decorativa. */
+.main-nav { display: flex; align-items: center; gap: 30px; } /* Navegación horizontal. */
+.main-nav a { font-size: 13px; font-weight: 700; transition: color .2s; } /* Estilo y transición de enlaces. */
+.main-nav a:hover { color: var(--berry); } /* Efecto al pasar el cursor. */
+.cart-trigger { border: 1px solid #f0c8da; background: white; color: var(--ink); border-radius: 30px; padding: 11px 17px; font-weight: 700; font-size: 12px; white-space: nowrap; transition: transform .2s, background .2s; } /* Botón del carrito. */
+.cart-trigger:hover { background: var(--blush); transform: translateY(-2px); } /* Pequeño salto al pasar el cursor. */
+.cart-trigger > span:first-child { font-size: 20px; vertical-align: -2px; color: var(--berry); } /* Icono de corazón. */
+.cart-count { display: inline-grid; place-items: center; width: 21px; height: 21px; background: var(--berry); color: white; border-radius: 50%; margin-left: 4px; } /* Contador circular. */
+.menu-toggle { display: none; border: 0; background: transparent; font-size: 25px; color: var(--ink); } /* Botón móvil oculto en escritorio. */
+
+/* ==================== 3. PORTADA / LANDING ==================== */
+.hero { background: linear-gradient(115deg, var(--cream) 10%, var(--blush) 100%); overflow: hidden; } /* Fondo rosa degradado. */
+.hero-grid { display: grid; grid-template-columns: 1.04fr 1fr; align-items: center; gap: 50px; min-height: 590px; padding-block: 55px; } /* Layout principal de dos columnas. */
+.eyebrow { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--berry); } /* Etiquetas pequeñas de sección. */
+h1, h2, h3, p { margin-top: 0; } /* Evita separaciones superiores imprevistas. */
+h1, h2, h3 { font-family: 'Playfair Display', serif; } /* Tipografía elegante en títulos. */
+.hero h1 { font-size: clamp(46px, 5.6vw, 78px); line-height: 1.09; letter-spacing: -2.7px; margin: 22px 0; } /* Título protagonista responsive. */
+h1 em, h2 em { color: var(--berry); font-weight: 500; } /* Palabras rosadas en cursiva. */
+.hero-copy > p { line-height: 1.9; max-width: 510px; color: #765b6a; font-size: 15px; } /* Descripción de marca. */
+.hero-actions { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 32px; } /* Botones de acción alineados. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; padding: 16px 25px; border-radius: 35px; border: 0; font-weight: 700; font-size: 13px; transition: transform .25s, box-shadow .25s, background .25s; } /* Botones reutilizables con animación. */
+.btn:hover { transform: translateY(-4px); box-shadow: 0 12px 25px rgba(217,79,138,.22); } /* Efecto flotante. */
+.btn-primary { background: var(--berry); color: white; } /* Botón principal rosa. */
+.btn-primary:hover { background: #bd3974; } /* Botón principal más oscuro al pasar el cursor. */
+.text-link { border-bottom: 1px solid var(--ink); padding-bottom: 5px; font-size: 12px; font-weight: 700; transition: color .2s; } /* Enlace secundario. */
+.text-link:hover { color: var(--berry); } /* Resalta enlace secundario. */
+.hero-mini { margin-top: 49px; display: flex; gap: 13px; align-items: center; font-size: 12px; color: #7b6070; } /* Mensaje decorativo inferior. */
+.hero-stars { color: var(--berry); letter-spacing: 3px; } /* Estrellas rosas. */
+.hero-visual { position: relative; height: 475px; max-width: 480px; width: 100%; margin-left: auto; } /* Caja de fotografía. */
+.hero-visual::before { content: ''; position: absolute; inset: -20px 30px 20px -22px; border: 2px solid rgba(217,79,138,.25); border-radius: 46% 46% 14px 14px; } /* Marco decorativo. */
+.hero-visual img { position: relative; height: 100%; object-fit: cover; object-position: center; border-radius: 46% 46% 12px 12px; filter: saturate(.80); } /* Imagen recortada en arco. */
+.hero-sticker { position: absolute; bottom: 33px; left: -43px; background: var(--lilac); border: 5px solid var(--cream); border-radius: 50%; width: 125px; height: 125px; display: grid; align-content: center; text-align: center; transform: rotate(-13deg); font-size: 13px; z-index: 2; } /* Sello circular. */
+.hero-sticker strong { font-family: 'Playfair Display', serif; font-size: 20px; } /* Resalta palabra en sello. */
+.sparkle { position: absolute; color: var(--berry); font-size: 34px; } /* Estrellas decorativas. */
+.sparkle-one { top: 15px; right: -22px; } /* Posición de primera estrella. */
+.sparkle-two { top: 105px; left: -42px; } /* Posición de segunda estrella. */
+.marquee { overflow: hidden; background: var(--lilac); padding: 16px 0; white-space: nowrap; } /* Franja animada. */
+.marquee-track { width: max-content; font-weight: 700; font-size: 12px; letter-spacing: 4px; animation: slide 22s linear infinite; } /* Texto que se desplaza. */
+@keyframes slide { to { transform: translateX(-50%); } } /* Animación horizontal. */
+
+/* ==================== 4. COLECCIONES ==================== */
+.section { padding-block: 94px; } /* Espaciado vertical de secciones. */
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 33px; } /* Cabecera de sección flexible. */
+.section-heading h2 { font-size: clamp(35px, 4vw, 51px); letter-spacing: -1.3px; margin: 11px 0 0; } /* Títulos secundarios. */
+.section-heading > p { font-size: 13px; color: #826c77; margin-bottom: 7px; } /* Descripción a la derecha. */
+.category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } /* Tres categorías en escritorio. */
+.category-card { display: block; position: relative; height: 365px; overflow: hidden; background: var(--blush); border-radius: 16px; isolation: isolate; } /* Tarjeta de categoría. */
+.category-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(35,20,30,.72), transparent 64%); z-index: 0; } /* Oscurece zona inferior para legibilidad. */
+.category-card img { height: 100%; object-fit: cover; transition: transform .55s, filter .55s; } /* Imagen de categoría con zoom suave. */
+.category-card:hover img { transform: scale(1.09); filter: saturate(1.2); } /* Zoom al pasar el mouse. */
+.category-content { position: absolute; bottom: 24px; left: 23px; right: 23px; z-index: 1; color: white; } /* Textos sobre fotografía. */
+.category-content > span:first-child { font-size: 10px; letter-spacing: 2px; } /* Categoría descriptiva. */
+.category-content h3 { font-size: 31px; margin: 8px 0 4px; } /* Nombre llamativo. */
+.category-content p { font-size: 12px; margin: 0; } /* Descripción de categoría. */
+.category-arrow { position: absolute; right: 0; bottom: 4px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: white; color: var(--berry); font-size: 22px; } /* Flecha redonda de acceso. */
+
+/* ==================== 5. PRODUCTOS Y FILTROS ==================== */
+.products-section { background: #fff2f7; } /* Fondo distinto para el catálogo. */
+.filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; } /* Filtros en línea con salto en móvil. */
+.filter-btn { padding: 11px 19px; border: 1px solid #efd1df; border-radius: 30px; background: white; color: var(--ink); font-size: 12px; font-weight: 700; transition: all .2s; } /* Estilo de pestañas de filtrado. */
+.filter-btn:hover, .filter-btn.active { background: var(--berry); color: white; border-color: var(--berry); transform: translateY(-2px); } /* Estado activo y hover. */
+.products-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; } /* Cuadrícula de tres columnas. */
+.product-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(69,38,56,.04); transition: transform .25s, box-shadow .25s; } /* Tarjeta de producto. */
+.product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); } /* Elevación de tarjeta. */
+.product-image { height: 290px; overflow: hidden; position: relative; background: var(--blush); } /* Área de la fotografía del producto. */
+.product-image img { height: 100%; object-fit: cover; transition: transform .45s; } /* Imagen del producto. */
+.product-card:hover .product-image img { transform: scale(1.06); } /* Zoom al pasar el mouse. */
+.product-tag { position: absolute; top: 15px; left: 15px; background: white; color: var(--berry); border-radius: 20px; padding: 7px 11px; font-size: 10px; font-weight: 700; } /* Etiqueta nuevo/favorito. */
+.product-detail { padding: 20px; } /* Espacio del texto interior. */
+.product-category { color: var(--berry); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; } /* Tipo de producto. */
+.product-detail h3 { margin: 7px 0 8px; font-size: 23px; } /* Nombre del producto. */
+.product-desc { min-height: 36px; font-size: 12px; color: #806a76; line-height: 1.5; } /* Descripción breve. */
+.product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; } /* Precio y botón. */
+.product-price { font-weight: 700; font-size: 17px; } /* Precio destacado. */
+.add-btn { background: var(--blush); border: 0; border-radius: 30px; padding: 11px 14px; color: var(--ink); font-size: 12px; font-weight: 700; transition: background .2s, transform .2s; } /* Añadir al carrito. */
+.add-btn:hover { background: var(--pink); transform: scale(1.04); } /* Interacción del botón. */
+
+/* ==================== 6. MARCA Y FOOTER ==================== */
+.about-section { padding-block: 100px; } /* Sección de historia de marca. */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 85px; align-items: center; } /* Foto y texto en dos columnas. */
+.about-image { height: 440px; border-radius: 46% 46% 14px 14px; position: relative; background: var(--lilac); } /* Contenedor en arco. */
+.about-image img { height: 100%; object-fit: cover; border-radius: inherit; } /* Imagen de la sección. */
+.about-image span { position: absolute; bottom: 25px; right: -18px; padding: 15px 22px; background: var(--lilac); border-radius: 50px; font-size: 13px; font-weight: 700; transform: rotate(-8deg); } /* Etiqueta lila. */
+.about-copy h2 { font-size: clamp(38px, 4.4vw, 60px); line-height: 1.15; margin: 19px 0; } /* Título de esencia. */
+.about-copy > p { line-height: 1.9; color: #785e6c; font-size: 14px; } /* Texto de marca. */
+.benefit-list { display: grid; gap: 13px; margin: 27px 0 33px; font-size: 13px; font-weight: 700; } /* Beneficios apilados. */
+.newsletter { background: linear-gradient(110deg, var(--berry), #b94c97); text-align: center; color: white; padding-block: 78px; } /* Sección final llamativa. */
+.newsletter .eyebrow { color: #ffe3ef; } /* Etiqueta clara. */
+.newsletter h2 { font-size: clamp(42px, 5vw, 65px); margin: 12px 0; } /* Frase protagonista. */
+.newsletter h2 em { color: #ffdfed; } /* Destacado tenue. */
+.newsletter p { font-size: 14px; margin-bottom: 28px; } /* Subtítulo. */
+.btn-light { color: var(--berry); background: white; } /* Botón de contraste claro. */
+.footer { background: var(--ink); color: #fff0f5; padding: 65px 0 23px; } /* Fondo oscuro del pie. */
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1.1fr; gap: 60px; } /* Tres columnas del footer. */
+.footer .brand { color: white; display: inline-block; margin-bottom: 14px; } /* Logo en el footer. */
+.footer h3 { font-family: 'DM Sans', sans-serif; font-size: 14px; margin-bottom: 22px; } /* Subtítulos de columnas. */
+.footer p, .footer a:not(.brand) { color: #ead5df; font-size: 12px; line-height: 1.9; } /* Textos del footer. */
+.footer-grid > div { display: flex; flex-direction: column; align-items: flex-start; } /* Apila contenido de cada columna. */
+.footer a:not(.brand):hover { color: var(--pink); } /* Feedback visual en enlaces. */
+.footer-bottom { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid #765466; margin-top: 50px; padding-top: 23px; font-size: 11px; color: #dac6d1; } /* Barra de copyright. */
+
+/* ==================== 7. ASISTENTE FLOTANTE ==================== */
+.assistant-fab { position: fixed; right: 24px; bottom: 23px; z-index: 80; background: var(--berry); color: white; border: 3px solid white; padding: 11px 18px 11px 10px; border-radius: 50px; box-shadow: 0 10px 28px rgba(217,79,138,.36); display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 13px; transition: transform .2s; } /* Botón anclado a la esquina. */
+.assistant-fab:hover { transform: translateY(-5px) scale(1.03); } /* Efecto de hover. */
+.fab-face { display: grid; place-items: center; width: 35px; height: 35px; background: white; color: var(--berry); border-radius: 50%; font-size: 25px; } /* Icono del agente. */
+.assistant-panel { position: fixed; right: 23px; bottom: 96px; width: min(355px, calc(100vw - 35px)); max-height: min(590px, calc(100vh - 118px)); overflow: auto; background: white; box-shadow: 0 18px 65px rgba(69,38,56,.25); border-radius: 20px; z-index: 80; } /* Ventana flotante y adaptable. */
+.assistant-header { display: flex; align-items: center; gap: 11px; background: var(--berry); color: white; padding: 17px; } /* Cabecera rosa. */
+.agent-avatar { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 50%; background: white; color: var(--berry); font-size: 26px; flex-shrink: 0; } /* Avatar de Mía. */
+.assistant-header strong { display: block; font-size: 14px; } /* Nombre del agente. */
+.assistant-header small { display: block; font-size: 10px; opacity: .9; margin-top: 4px; } /* Descripción del agente. */
+.assistant-header button, .cart-top button { margin-left: auto; color: inherit; background: transparent; border: 0; font-size: 27px; } /* Botones de cierre. */
+.assistant-body { padding: 18px; } /* Espaciado del chat. */
+.agent-bubble { background: var(--blush); padding: 15px; border-radius: 15px 15px 15px 3px; line-height: 1.6; font-size: 13px; } /* Globo del saludo. */
+.assistant-options { display: grid; gap: 9px; } /* Apila las tres opciones. */
+.assistant-options button { background: white; border: 1px solid #eec9d9; border-radius: 11px; padding: 12px; text-align: left; font-size: 12px; font-weight: 700; color: var(--ink); transition: background .2s; } /* Estilo de opciones. */
+.assistant-options button:hover { background: var(--blush); } /* Efecto de cada opción. */
+.assistant-result { font-size: 12px; line-height: 1.7; } /* Contenedor dinámico. */
+.assistant-result:not(:empty) { margin-top: 17px; padding: 15px; border-radius: 12px; background: #f9f2ff; } /* Fondo cuando hay respuesta. */
+.assistant-result a { color: #b72e69; text-decoration: underline; font-weight: 700; } /* Enlaces de respuesta. */
+.suggestion-form { display: grid; gap: 9px; } /* Formulario dentro del agente. */
+.suggestion-form label { font-size: 11px; font-weight: 700; } /* Etiquetas del formulario. */
+.suggestion-form input, .suggestion-form textarea { width: 100%; border: 1px solid #e3c8d8; border-radius: 9px; padding: 10px; font-size: 12px; resize: vertical; } /* Campos de entrada. */
+.suggestion-form button { padding: 10px; background: var(--berry); color: white; border: 0; border-radius: 10px; font-weight: 700; } /* Envío de sugerencia. */
+
+/* ==================== 8. CARRITO Y NOTIFICACIONES ==================== */
+.cart-overlay { position: fixed; inset: 0; background: rgba(31,13,25,.42); z-index: 89; } /* Fondo traslúcido. */
+.cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: var(--cream); z-index: 90; display: flex; flex-direction: column; box-shadow: var(--shadow); transform: translateX(105%); transition: transform .3s; } /* Panel oculto hacia la derecha. */
+.cart-drawer.open { transform: translateX(0); } /* Clase que muestra el carrito. */
+.cart-top { display: flex; justify-content: space-between; align-items: center; padding: 22px; border-bottom: 1px solid #ead3df; } /* Encabezado del carrito. */
+.cart-top h2 { margin: 0; font-size: 25px; } /* Título del carrito. */
+.cart-items { flex: 1; overflow: auto; padding: 22px; } /* Lista desplazable. */
+.cart-item { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 12px; margin-bottom: 17px; } /* Fila de producto. */
+.cart-item img { height: 70px; object-fit: cover; border-radius: 10px; } /* Miniatura. */
+.cart-item strong { font-size: 13px; display: block; } /* Nombre. */
+.cart-item small { display: block; color: #806674; margin-top: 5px; } /* Precio y cantidad. */
+.remove-item { color: var(--berry); border: 0; background: transparent; font-size: 20px; } /* Botón de quitar artículo. */
+.cart-bottom { padding: 22px; border-top: 1px solid #ead3df; } /* Pie del carrito. */
+.cart-bottom p { display: flex; justify-content: space-between; font-size: 16px; } /* Total alineado. */
+.cart-bottom .btn { width: 100%; } /* Botón principal ancho completo. */
+.cart-bottom small { display: block; margin-top: 11px; color: #836c78; line-height: 1.5; } /* Aclaración académica. */
+.empty-cart { text-align: center; color: #816876; padding-top: 40px; } /* Mensaje del carrito vacío. */
+.toast { position: fixed; bottom: 25px; left: 50%; transform: translate(-50%, 120px); z-index: 100; background: var(--ink); color: white; padding: 13px 22px; border-radius: 30px; font-size: 12px; opacity: 0; transition: transform .3s, opacity .3s; pointer-events: none; } /* Notificación inicialmente invisible. */
+.toast.show { transform: translate(-50%, 0); opacity: 1; } /* Notificación visible. */
+
+/* ==================== 9. DISEÑO RESPONSIVE ==================== */
+@media (max-width: 1000px) { /* Ajustes para tabletas. */
+  .main-nav { gap: 15px; } /* Reduce distancia entre enlaces. */
+  .hero-grid { gap: 30px; } /* Reduce separación de columnas. */
+  .hero-visual { height: 425px; } /* Acorta foto principal. */
+  .about-grid { gap: 40px; } /* Reduce separación en historia. */
+}
+@media (max-width: 760px) { /* Ajustes principales para celulares. */
+  .container { width: min(100% - 32px, 540px); } /* Márgenes laterales más pequeños. */
+  .nav-shell { min-height: 68px; gap: 12px; } /* Cabecera compacta. */
+  .brand { font-size: 23px; } /* Reduce tamaño de logo. */
+  .menu-toggle { display: block; order: 3; } /* Muestra botón de menú. */
+  .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; padding: 20px; background: var(--cream); box-shadow: var(--shadow); } /* Convierte menú en desplegable. */
+  .main-nav.open { display: flex; } /* Muestra el menú tras tocar el botón. */
+  .cart-trigger { margin-left: auto; font-size: 0; padding: 8px 10px; } /* Esconde texto y deja corazón/contador. */
+  .cart-trigger > span:first-child { font-size: 21px; } /* Mantiene visible el corazón. */
+  .cart-count { font-size: 11px; } /* Conserva contador legible. */
+  .hero-grid { grid-template-columns: 1fr; padding-block: 54px 40px; gap: 45px; } /* Apila portada en móvil. */
+  .hero h1 { font-size: clamp(43px, 10vw, 63px); letter-spacing: -1.5px; } /* Ajusta título. */
+  .hero-visual { height: 380px; max-width: 410px; margin-inline: auto; } /* Centra fotografía. */
+  .hero-sticker { left: -10px; } /* Evita desbordamiento de sello. */
+  .sparkle-two { left: -8px; } /* Evita desbordamiento de estrella. */
+  .hero-mini { margin-top: 29px; } /* Reduce hueco en portada. */
+  .section, .about-section { padding-block: 65px; } /* Espacios menores. */
+  .section-heading { display: block; } /* Apila título y descripción. */
+  .section-heading > p { margin-top: 12px; } /* Separa texto complementario. */
+  .category-grid { grid-template-columns: 1fr; } /* Una categoría por fila. */
+  .category-card { height: 340px; } /* Altura de tarjetas móviles. */
+  .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; } /* Dos productos por fila en celulares grandes. */
+  .product-image { height: 230px; } /* Miniaturas más pequeñas. */
+  .product-detail { padding: 13px; } /* Reduce relleno de productos. */
+  .product-detail h3 { font-size: 19px; } /* Nombres compactos. */
+  .product-bottom { align-items: stretch; flex-direction: column; } /* Precio y botón apilados. */
+  .about-grid { grid-template-columns: 1fr; } /* Historia en una sola columna. */
+  .about-image { max-width: 460px; width: calc(100% - 16px); height: 360px; } /* Foto adaptada. */
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 35px; } /* Dos columnas de footer. */
+  .footer-grid > div:first-child { grid-column: 1 / -1; } /* Logo abarca ambas columnas. */
+}
+@media (max-width: 430px) { /* Ajustes para celulares pequeños. */
+  .hero-visual { height: 310px; } /* Foto menos alta. */
+  .hero-actions { gap: 15px; } /* Botones menos separados. */
+  .products-grid { grid-template-columns: 1fr; } /* Un producto por fila para mejor lectura. */
+  .product-image { height: 320px; } /* Recupera espacio para la foto. */
+  .product-bottom { flex-direction: row; align-items: center; } /* Precio y compra en una fila. */
+  .assistant-fab { right: 12px; bottom: 12px; } /* Botón pegado a margen seguro. */
+  .assistant-panel { right: 12px; bottom: 85px; } /* Chat dentro de la pantalla. */
+}
+@media (prefers-reduced-motion: reduce) { /* Respeta usuarios que prefieren menos animación. */
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } /* Desactiva movimiento fuerte. */
+}
